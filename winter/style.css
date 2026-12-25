@@ -1,0 +1,64 @@
+@font-face{font-family:"Pixelify Sans";font-weight:400 700;font-display:swap;src:url(fonts/pixelify-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Pixelify Sans";font-weight:400 700;font-display:swap;src:url(fonts/pixelify-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* в Pixelify Sans нет заглавных «О» и «П» — для них берём буквы из Press Start 2P, уменьшенные до размера Pixelify */
+@font-face{font-family:"Pixelify Sans";font-weight:400 700;font-display:swap;src:url(fonts/pressstart-cyrillic.woff2) format("woff2");unicode-range:U+041E-041F;size-adjust:72%}
+@font-face{font-family:"Press Start 2P";font-weight:400;font-display:swap;src:url(fonts/pressstart-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Press Start 2P";font-weight:400;font-display:swap;src:url(fonts/pressstart-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--bg:#0B1640;--fg:#F2F5FF;--mut:#A9BAE8;--blue:#1E4EDB;--blueL:#7FA0FF;--px:"Press Start 2P",monospace;--tx:"Pixelify Sans",system-ui,sans-serif}
+
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);font:18px/1.35 var(--tx);background:#061138;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(#06123d,#0b2163)}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(1px 1px at 50px 35px,#d2e6ff99,transparent) 0 0/103px 131px,radial-gradient(1.5px 1.5px at 90px 70px,#8ab9ff66,transparent) 0 0/151px 163px;z-index:-1}
+body:before{z-index:-2}
+[hidden]{display:none!important}
+#stage{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);isolation:isolate}
+#game{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:none;outline:none}
+.screen{position:absolute;inset:0;display:flex;align-items:safe center;justify-content:center;overflow:auto;overscroll-behavior:contain}
+.poster{position:relative;width:min(100%, 56.28vh);height:100%;max-height:177.68vw;box-shadow:0 10px 65px #0002;aspect-ratio:941/1672}
+@supports (height:100dvh){.poster{width:min(100%,56.28dvh)}}
+.poster img{display:block;width:100%;height:100%;user-select:none;pointer-events:none}
+button,a{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;color:white;font:inherit;min-height:44px}
+button{border:3px solid #060f35;background:#cb172e;box-shadow:inset 0 3px #ff7373, inset 0 -5px #890f2d;padding:11px 12px 14px;line-height:1.15}
+button:active{transform:translateY(2px)}
+button:focus-visible,a:focus-visible{outline:3px solid #ffdc3d;outline-offset:3px}
+#btnStart,#sound{position:absolute;background:transparent;border:0;box-shadow:none;padding:0}
+#btnStart{left:25.85%;top:39.1%;width:48.2%;height:8.4%}
+#btnStart:active{background:#ffcb421c}
+#sound{min-width:44px;transform:translate(-50%,-50%)}
+#load{position:absolute;bottom:2%;background:#070b22;padding:8px 14px;margin:0}
+#rules,#result{background:#0714478c}
+.rules{width:min(100%,420px);padding:22px clamp(14px,5vw,25px);background:var(--bg);box-shadow:0 0 0 3px #6f98ed;max-width:calc(100% - 24px)}
+
+h1,h2{font:normal 19px/1.4 var(--px);margin:0 0 12px;text-transform:uppercase}
+h2{font-size:11px;margin:16px 0 5px;color:#ffda4a}
+p{margin:12px 0}
+.icons,.bone,.actions{display:flex;align-items:center;gap:8px}
+.icons canvas,.bone canvas{width:clamp(28px,10.6vw,42px);height:auto;display:block;image-rendering:pixelated}
+.bone{margin-top:12px;color:#ffde60}
+#btnPlay{width:100%;font:15px var(--px);margin-top:5px}
+.box{width:min(100%,440px);padding:10px 12px;display:grid;justify-items:center;gap:10px}
+#slot{width:min(100%,calc((100vh - 100px)*.5625),406px);width:min(100%,calc((100dvh - 100px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*.5625),406px);min-width:min(100%,170px)}
+.box.final #slot{width:min(100%,calc((100dvh - 155px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*.5625),406px)}
+#slot canvas{display:block;width:100%;height:auto;box-shadow:0 5px 22px #0003}
+.box:has(#sharing:not([hidden])) #slot{width:min(100%,calc((100dvh - 163px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*.5625),406px)}
+.box.final:has(#sharing:not([hidden])) #slot{width:min(100%,calc((100dvh - 217px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*.5625),406px)}
+#result{background:#071447cc}
+.actions,#sharing{width:100%;display:flex;gap:8px;align-items:stretch}
+.actions button,#sharing>*{flex:1;padding-inline:4px;font-size:clamp(16px,4.7vw,19px)}
+.ghost{background:#152e78;box-shadow:inset 0 0 0 2px #729dfb,inset 0 -5px #0e1e54}
+a{display:flex;align-items:center;justify-content:center;text-underline-offset:4px;text-align:center}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media (max-height:570px){.rules{font-size:16px;padding-block:12px}.rules p{margin:7px 0}.icons canvas,.bone canvas{width:30px}}
+@media (prefers-reduced-motion:reduce){button:active{transform:none}}
+
+.telegram #stage{
+  inset:var(--inset-top) var(--inset-right) auto var(--inset-left);
+  height:calc(var(--window-height) - var(--inset-top) - var(--inset-bottom));
+}
+.telegram .poster{width:var(--poster-w);height:auto;max-height:none;aspect-ratio:941/1672}
+.telegram #slot{width:min(100%,calc((var(--stage-h) - 100px)*.5625),406px)}
+.telegram .box.final #slot{width:min(100%,calc((var(--stage-h) - 155px)*.5625),406px)}
+.telegram .box:has(#sharing:not([hidden])) #slot{width:min(100%,calc((var(--stage-h) - 182px)*.5625),406px)}
+.telegram .box.final:has(#sharing:not([hidden])) #slot{width:min(100%,calc((var(--stage-h) - 237px)*.5625),406px)}
+.telegram #tg{font-size:16px;line-height:1.16;padding-block:6px}

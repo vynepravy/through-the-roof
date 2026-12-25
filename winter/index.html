@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Выше крыши. Давайте после праздников — RGBY</title>
+<meta name="theme-color" content="#081954">
+<meta name="description" content="Помоги далматинцу пережить декабрь в креативной индустрии. Лови мандарины и предоплату, уворачивайся от правок.">
+<meta property="og:title" content="Выше крыши. Давайте после праздников">
+<meta property="og:description" content="Сколько уровней декабрьского безумия выдержишь ты? Новогодняя игра от RGBY.">
+<meta property="og:image" content="art/intro.webp">
+<link rel="icon" href="art/favicon.png">
+<link rel="stylesheet" href="style.css">
+<script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" tabindex="0" aria-label="Выше крыши. Выбирай дорожку касанием, стрелками или клавишами от 1 до 4. Звук — клавиша M."></canvas>
+  <button id="sound" hidden aria-label="Выключить звук"></button>
+  <section id="intro" class="screen" aria-label="Заставка">
+    <div class="poster">
+      <img id="cover" src="art/intro.webp" width="941" height="1672" alt="Выше крыши. Давайте после праздников. Новогодняя игра от RGBY" fetchpriority="high">
+      <button id="btnStart" aria-label="Погнали" disabled></button>
+    </div>
+    <p id="load" role="status">Загружаем игру…</p>
+  </section>
+  <section id="rules" class="screen" hidden aria-labelledby="how">
+    <div class="rules">
+      <h1 id="how">Как играть</h1>
+      <p>Лови бонусы, чтобы подняться на этаж выше. Лапки вверху показывают, сколько жизней осталось.</p>
+      <h2>Лови</h2><div class="icons" id="lgGood"></div>
+      <h2>Избегай · минус жизнь</h2><div class="icons" id="lgBad"></div>
+      <div class="bone"><span id="lgRare"></span>Косточка вернёт одну жизнь</div>
+      <p>Коснись одной из четырёх дорожек, и щенок перебежит туда. На клавиатуре используй ← → или 1–4.</p>
+      <button id="btnPlay">Играть</button>
+    </div>
+  </section>
+  <section class="screen" id="result" hidden aria-label="Результат">
+    <div class="box">
+      <div id="slot"></div>
+      <div class="actions"><button id="advance">Выше</button><button class="ghost" id="share">Поделиться</button></div>
+      <a id="channel" target="_blank" rel="noopener noreferrer" href="https://t.me/hellorgby">Заглянуть в RGBY</a>
+      <div id="sharing" hidden>
+        <a id="tg" target="_blank" rel="noopener noreferrer">Отправить в Telegram</a>
+        <button id="download" class="ghost">Сохранить PNG</button>
+      </div>
+    </div>
+  </section>
+  <div id="status" role="status" class="sr"></div>
+</main>
+<script src="sprites.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+<script src="winter.js"></script>
+<script src="settings.js"></script>
+<script src="telegram.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
